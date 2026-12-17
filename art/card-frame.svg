@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="champagne" x1="0" y1="0" x2=".94" y2="1">
+      <stop stop-color="#fff7cd"/>
+      <stop offset=".08" stop-color="#c48643"/>
+      <stop offset=".16" stop-color="#ffdfa0"/>
+      <stop offset=".22" stop-color="#fffdec"/>
+      <stop offset=".27" stop-color="#edbc73"/>
+      <stop offset=".43" stop-color="#8d5025"/>
+      <stop offset=".5" stop-color="#f3c580"/>
+      <stop offset=".57" stop-color="#fff5c9"/>
+      <stop offset=".64" stop-color="#d5984d"/>
+      <stop offset=".77" stop-color="#8a4f27"/>
+      <stop offset=".92" stop-color="#ffe9af"/>
+      <stop offset="1" stop-color="#b87c45"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".18" y2="1">
+      <stop stop-color="#fffce3"/><stop offset=".21" stop-color="#f9c579"/>
+      <stop offset=".41" stop-color="#754124"/><stop offset=".64" stop-color="#ffebbe"/>
+      <stop offset=".82" stop-color="#c58e58"/><stop offset="1" stop-color="#512b18"/>
+    </linearGradient>
+    <linearGradient id="inner" x1=".8" y1="1" x2=".25" y2="0">
+      <stop stop-color="#f0daa0"/><stop offset=".27" stop-color="#4a321e"/>
+      <stop offset=".53" stop-color="#eaae61"/><stop offset=".88" stop-color="#fff9cd"/>
+      <stop offset="1" stop-color="#73401d"/>
+    </linearGradient>
+    <g id="corner">
+      <path d="M7 68V17Q7 7 17 7H68L50 15H34L15 34V50Z" fill="url(#champagne)"/>
+      <path d="M9 47V18Q9 9 18 9H47L32 12 12 32Z" fill="#724920"/>
+      <path d="M11 27V18Q11 11 18 11H27Z" fill="#17212b"/>
+      <path d="M13 25L16 16 25 13 19 19Z" fill="#fff2cb"/>
+      <path d="M14 36L35 15H50L33 18 18 33 15 49Z" fill="#fff6d5"/>
+      <path d="M20 55V36L36 20H55M20 63V74M63 20H74" fill="none" stroke="#f7d693" stroke-width="1.4"/>
+    </g>
+    <g id="crown">
+      <path fill="#1b2028" stroke="url(#inner)" stroke-width="2" d="M86 9H214L177 14H165L150 24 135 14H123Z"/>
+      <path fill="url(#champagne)" d="M97 9H203L165 12 150 20 135 12Z"/>
+      <path fill="#463322" d="M136 10L150 5 164 10 150 19Z"/>
+      <path fill="#fff6cc" d="M140 10L150 6 160 10 150 15Z"/>
+      <path fill="#af6834" d="M140 10H160L150 15Z"/>
+    </g>
+    <g id="rail" fill="url(#champagne)">
+      <path d="M9 119L13 176 19 200 13 224 9 281Z"/>
+      <path d="M14 150L18 177 22 200 18 223 14 250 20 200Z"/>
+      <path d="M9 182L15 200 9 218Z" fill="#30281e"/>
+      <path d="M10 192L13 200 10 208Z" fill="#fff5d6"/>
+    </g>
+  </defs>
+  <g fill="none">
+    <rect x="5" y="5" width="290" height="390" rx="15" stroke="url(#edge)" stroke-width="10"/>
+    <rect x="5" y="5" width="290" height="390" rx="15" stroke="url(#champagne)" stroke-width="5"/>
+    <rect x="10" y="10" width="280" height="380" rx="11" stroke="#35251a" stroke-width="3"/>
+    <rect x="12" y="12" width="276" height="376" rx="10" stroke="url(#inner)" stroke-width="2"/>
+    <path d="M36 16H264L284 36V364L264 384H36L16 364V36Z" stroke="url(#champagne)" stroke-width="1.5" opacity=".74"/>
+  </g>
+  <use href="#corner"/><use href="#corner" transform="translate(300 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 400) scale(1 -1)"/>
+  <use href="#corner" transform="translate(300 400) scale(-1 -1)"/>
+  <use href="#crown"/><use href="#crown" transform="translate(0 400) scale(1 -1)"/>
+  <use href="#rail"/><use href="#rail" transform="translate(300 0) scale(-1 1)"/>
+</svg>

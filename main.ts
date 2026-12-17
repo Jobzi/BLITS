@@ -186,7 +186,7 @@ function room(s: State) {
 }
 
 function cardArt(card: Card | null) {
-  if (!card) return `<div class="card back" aria-label="Carta oculta"><i>✧</i></div>`
+  if (!card) return `<div class="card back" role="img" aria-label="Carta oculta"></div>`
   return `<div class="card">${card.map(({ piece, color }) => figure(piece, color)).join('')}</div>`
 }
 
@@ -228,6 +228,13 @@ function play(s: State) {
       class="${result && r.answer === id ? 'right' : picked === id ? 'chosen' : ''}">
       ${figure(id)}<span><kbd>${i+1}</kbd>${pieces[id].name}</span></button>`).join('')}
     </div></section>`
+  const card = app.querySelector<HTMLElement>('.card')!
+  card.onpointermove = event => {
+    if (event.pointerType !== 'mouse') return
+    const position = .65 * event.offsetX / card.clientWidth + .35 * event.offsetY / card.clientHeight
+    card.style.setProperty('--reflection', `${90 - 80 * position}%`)
+  }
+  card.onpointerleave = () => card.style.removeProperty('--reflection')
 }
 
 function tick() {

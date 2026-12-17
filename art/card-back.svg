@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="cb-gold" x1=".16" y1="0" x2=".84" y2="1">
+      <stop stop-color="#b68042"/>
+      <stop offset=".16" stop-color="#fff8dc"/>
+      <stop offset=".32" stop-color="#eac484"/>
+      <stop offset=".49" stop-color="#885125"/>
+      <stop offset=".56" stop-color="#c49252"/>
+      <stop offset=".72" stop-color="#fff3c5"/>
+      <stop offset=".86" stop-color="#d3a161"/>
+      <stop offset="1" stop-color="#906137"/>
+    </linearGradient>
+    <linearGradient id="cb-silver" x1=".1" y1="0" x2=".8" y2="1">
+      <stop stop-color="#859fb9"/>
+      <stop offset=".28" stop-color="#faffff"/>
+      <stop offset=".49" stop-color="#c4d9e6"/>
+      <stop offset=".74" stop-color="#667e97"/>
+      <stop offset="1" stop-color="#d3e9f6"/>
+    </linearGradient>
+    <linearGradient id="cb-light" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fffef1"/>
+      <stop offset=".42" stop-color="#ffecb6"/>
+      <stop offset="1" stop-color="#c18b48"/>
+    </linearGradient>
+    <linearGradient id="cb-shade" x1="0" y1="0" x2="1" y2=".75">
+      <stop stop-color="#e5b66d"/>
+      <stop offset=".5" stop-color="#a4642f"/>
+      <stop offset="1" stop-color="#583423"/>
+    </linearGradient>
+    <linearGradient id="cb-etch" gradientUnits="userSpaceOnUse" x1="0" y1="-52" x2="0" y2="-182">
+      <stop stop-color="#b28554" stop-opacity=".18"/>
+      <stop offset=".36" stop-color="#efc587" stop-opacity=".68"/>
+      <stop offset=".74" stop-color="#ffe5a6" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffe5a6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cb-dial">
+      <stop stop-color="#051225" stop-opacity=".92"/>
+      <stop offset=".7" stop-color="#122f4d" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#020b19" stop-opacity=".68"/>
+    </radialGradient>
+    <radialGradient id="cb-pin" cx=".3" cy=".2" r=".83">
+      <stop stop-color="#fff"/>
+      <stop offset=".36" stop-color="#ffe7aa"/>
+      <stop offset=".8" stop-color="#ad7139"/>
+      <stop offset="1" stop-color="#583422"/>
+    </radialGradient>
+
+    <g id="cb-fan" stroke="url(#cb-etch)">
+      <path d="M0-181V-103M-7-175V-138L0-127 7-138V-175" stroke-width="1.5"/>
+      <path d="M-111-62Q-32-86 0-163Q32-86 111-62
+               M-119-55Q-29-80 0-149Q29-80 119-55
+               M-118-77Q-46-87 0-130Q46-87 118-77" stroke-width="1.3"/>
+      <path d="M-95-143Q-50-132-22-101M95-143Q50-132 22-101
+               M-111-118Q-76-118-47-92M111-118Q76-118 47-92
+               M-50-171Q-22-144-16-106M50-171Q22-144 16-106"/>
+      <path d="M-86-65A108 108 0 0 1 86-65" stroke-width="3" stroke-dasharray="1.3 5.3"/>
+      <path d="M0-122L5-114 0-106-5-114Z" fill="url(#cb-gold)" stroke="none"/>
+      <path d="M-67-111l3 3-3 3-3-3ZM67-111l3 3-3 3-3-3Z" fill="#edcc91" stroke="none" opacity=".7"/>
+    </g>
+    <g id="cb-index">
+      <path d="M0-95L5-89 0-77-5-89Z" fill="url(#cb-gold)" stroke="#301e1b"/>
+      <path d="M0-93L-3.5-89 0-81Z" fill="#fff5ce"/>
+    </g>
+    <path id="cb-cut" d="M0-68L18-18 61 0 18 18 0 68-18 18-61 0-18-18Z"/>
+  </defs>
+
+  <g transform="translate(150 200)">
+    <use xlink:href="#cb-fan"/>
+    <use xlink:href="#cb-fan" transform="rotate(180)"/>
+
+    <circle r="97" stroke="url(#cb-gold)" stroke-width="1.6"/>
+    <circle r="91" stroke="#030c1c" stroke-opacity=".65" stroke-width="5"/>
+    <circle r="92" stroke="url(#cb-gold)" stroke-width="3.6"/>
+    <circle r="89" stroke="#fce3a9" stroke-opacity=".5"/>
+    <circle r="84" stroke="url(#cb-silver)" stroke-dasharray="1.5 5.83" stroke-width="6"/>
+    <circle r="84" stroke="url(#cb-gold)" stroke-dasharray="3 18.99" stroke-dashoffset=".75" stroke-width="10"/>
+    <circle r="75" fill="url(#cb-dial)" stroke="url(#cb-gold)" stroke-width="2.4"/>
+    <circle r="70" stroke="url(#cb-silver)" stroke-opacity=".58"/>
+    <circle r="45" stroke="url(#cb-gold)" stroke-width="1.5"/>
+    <circle r="40" stroke="#d4e7fc" stroke-dasharray="1.6 4.68" stroke-width="2.5" opacity=".56"/>
+    <use xlink:href="#cb-index"/>
+    <use xlink:href="#cb-index" transform="rotate(90)"/>
+    <use xlink:href="#cb-index" transform="rotate(180)"/>
+    <use xlink:href="#cb-index" transform="rotate(270)"/>
+
+    <g transform="rotate(-30)">
+      <ellipse rx="124" ry="36" stroke="#041128" stroke-width="5" stroke-opacity=".8"/>
+      <ellipse rx="124" ry="36" stroke="url(#cb-gold)" stroke-width="2.6"/>
+      <ellipse rx="119" ry="31" stroke="url(#cb-silver)" stroke-width="1.1" opacity=".78"/>
+      <g fill="url(#cb-pin)" stroke="#ffdfa3" stroke-width="1.2">
+        <circle cx="-110" cy="-16.6" r="5"/>
+        <circle cx="110" cy="16.6" r="5"/>
+      </g>
+    </g>
+
+    <use xlink:href="#cb-cut" transform="translate(0 3)" fill="#020914" stroke="#020914" stroke-width="6" opacity=".85"/>
+    <use xlink:href="#cb-cut" fill="url(#cb-gold)" stroke="url(#cb-light)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0-65L-17-17 0 0ZM0 0L17-17 58 0ZM0 0L17 17 0 65ZM0 0L-17 17-58 0Z" fill="url(#cb-light)"/>
+    <path d="M0-65L17-17 0 0ZM0 0L17 17 58 0ZM0 0L-17 17 0 65ZM0 0L-17-17-58 0Z" fill="url(#cb-shade)"/>
+    <path d="M0-54L11-11 48 0 11 11 0 54-11 11-48 0-11-11Z" fill="url(#cb-silver)"/>
+    <path d="M0-54L11-11 0 0ZM0 0L11 11 48 0ZM0 0L-11 11 0 54ZM0 0L-11-11-48 0Z" fill="#2d4765" opacity=".64"/>
+    <path d="M0-54L-11-11 0 0ZM0 0L11-11 48 0Z" fill="#fff" opacity=".73"/>
+    <path d="M0-19L18 0 0 19-18 0Z" fill="url(#cb-gold)" stroke="#5c391c" stroke-width="1.6"/>
+    <path d="M0-14L13 0 0 14-13 0Z" fill="url(#cb-light)"/>
+    <path d="M0-14L-13 0H0Z" fill="#fffef4"/>
+    <path d="M0 14L13 0H0Z" fill="url(#cb-shade)"/>
+  </g>
+</svg>
