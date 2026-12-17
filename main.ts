@@ -153,10 +153,14 @@ function lives(player: Player) {
   return `<i class="lives" aria-label="${player.lives} vidas">${icon(Heart)} ${player.lives}</i>`
 }
 
-function room(s: State, finished: boolean) {
+function room(s: State) {
+  const { round } = s
+  const finished = round.phase === 'finished'
   const host = s.host === socket.id
   const ready = s.solo || s.players.length >= 2
-  const players = [...s.players].sort((a, b) => (b.lives ?? 0) - (a.lives ?? 0) || b.score - a.score)
+  const players = finished ? [...round.standings].sort((a, b) =>
+    (b.lives ?? 0) - (a.lives ?? 0) || b.score - a.score
+  ) : s.players
   const [first, second] = players
   const tied = first.score === second?.score && first.lives === second.lives
   let heading = tied ? '¡Empate!' : `¡Ganó ${safe(first.name)}!`
@@ -186,8 +190,8 @@ function cardArt(card: Card | null) {
   return `<div class="card">${card.map(({ piece, color }) => figure(piece, color)).join('')}</div>`
 }
 
-function scoreboard(s: State) {
-  return s.players.map(p =>
+function scoreboard(players: Player[]) {
+  return players.map(p =>
     `<span class="${p.id === socket.id ? 'self' : ''} ${p.lives === 0 ? 'out' : ''}">
       <em>${safe(p.name)}</em> ${lives(p)}<b>${p.score}</b></span>`
   ).join('')
@@ -202,18 +206,19 @@ function play(s: State) {
   }
   if (r.phase !== 'play' && r.phase !== 'result' && r.phase !== 'memorize') return
   const result = r.phase === 'result'
+  const players = result && r.standings ? r.standings : s.players
   const out = s.players.find(p => p.id === socket.id)?.lives === 0
   const locked = out || picked || r.phase !== 'play' || r.tried.includes(socket.id!)
   let prompt = r.phase === 'memorize' ? '¡Memoriza la carta!' : r.card ? '¿Qué figura es?' : '¿Qué figura recuerdas?'
   if (out) prompt = 'Sin vidas · Estás observando'
   if (result) {
-    const name = s.players.find(p => p.id === r.winner)?.name
+    const name = players.find(p => p.id === r.winner)?.name
     const who = r.winner === socket.id ? '¡Acertaste!' : r.winner ? safe(name ?? 'Acierto') : picked ? 'Fallaste' : 'Sin aciertos'
     prompt = `${who}${r.winner ? ` +${r.points}` : ''} · ${r.action === 'say' ? 'Decir' : 'Coger'} ${pieces[r.answer].name.toLowerCase()}`
   }
   app.innerHTML = `<section class="board">
     <div class="progress"><small>${modes[s.mode]}</small> Carta ${s.number} / ${s.length} <span id="timer"></span></div>
-    <div class="scores">${scoreboard(s)}</div>
+    <div class="scores">${scoreboard(players)}</div>
     ${cardArt(r.card)}
     <h2 aria-live="polite">${prompt}</h2>
     ${s.mode !== 'mixed' || result ? '' : `<div class="verbs">
@@ -267,7 +272,7 @@ socket.on('state', (next, time) => {
   document.body.className = phase
   if (!changed && next.round.phase === 'play') {
     // Keep the card and click targets still when a rival misses.
-    app.querySelector('.scores')!.innerHTML = scoreboard(next)
+    app.querySelector('.scores')!.innerHTML = scoreboard(next.players)
     if (next.round.tried.includes(socket.id!)) {
       const me = next.players.find(p => p.id === socket.id)!
       app.querySelector('h2')!.textContent = me.lives === 0 ? 'Sin vidas · Estás observando' :
@@ -275,7 +280,7 @@ socket.on('state', (next, time) => {
     }
     return
   }
-  if (phase === 'lobby' || phase === 'finished') room(next, phase === 'finished')
+  if (phase === 'lobby' || phase === 'finished') room(next)
   else play(next)
   tick()
   if (!changed) return

@@ -8,15 +8,19 @@ import { createGameServer } from '../server.ts'
 
 async function room(t, mode, size) {
   const { http, io } = await createGameServer(true)
-  t.after(() => io.close())
+  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL ?? 'chrome' })
+  const clients = []
+  t.after(async () => {
+    for (const client of clients) client.close()
+    await browser.close()
+    await io.close()
+  })
   await new Promise(resolve => http.listen(0, '127.0.0.1', resolve))
   const url = `http://127.0.0.1:${http.address().port}`
-  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL ?? 'chrome' })
-  t.after(() => browser.close())
   const page = await browser.newPage({ hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
   page.setDefaultTimeout(6000)
   const host = connect(url)
-  t.after(() => { host.close() })
+  clients.push(host)
   host.emit('request', { type: 'create', name: 'Luna', length: 10, mode, solo: false })
   const [{ code }] = await once(host, 'state')
   await page.goto(`${url}/?sala=${code}`)
@@ -25,7 +29,7 @@ async function room(t, mode, size) {
   await page.locator('.code').waitFor()
   for (let i = 3; i <= size; i++) {
     const player = connect(url)
-    t.after(() => { player.close() })
+    clients.push(player)
     player.emit('request', { type: 'join', code, name: `Jugador ${i}` })
     await once(player, 'state')
   }
@@ -75,7 +79,7 @@ for (const mode of ['classic', 'survival']) {
         await page.locator('.result').waitFor()
       }
     }
-    const heading = page.locator('.finished h2')
+    const heading = page.locator('.finished main h2')
     await heading.waitFor({ timeout: 36000 })
     assert.equal(await heading.textContent(), '¡Ganó Luna!')
     const ranking = await page.locator('ol').innerText()

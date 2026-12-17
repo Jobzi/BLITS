@@ -271,6 +271,11 @@ kbd { display: inline-block; margin-right: 7px; padding: 2px 6px; border-radius:
   .choices .figure { height: 42px }
   .board h2 { font-size: 20px }
 }
+@media (max-height: 600px) and (orientation: portrait) {
+  body:is(.play, .memorize, .result) main { padding: 4px 0 10px }
+  .board { gap: 5px }
+  .board h2 { margin-top: 2px }
+}
 @media (max-height: 540px) and (orientation: landscape) {
   :root { --unit: 1.45svh }
   body { min-height: 365px }
@@ -282,12 +287,25 @@ kbd { display: inline-block; margin-right: 7px; padding: 2px 6px; border-radius:
   .actions { flex-direction: row }
   .actions .big { width: 205px; min-height: 45px; font-size: 20px }
   .practice { margin-top: 11px; font-size: 15px }
-  .choices { display: flex }
-  .board { gap: 7px; width: min(85vw, 680px) }
-  .choices .figure { height: 46px }
-  .card { height: 137px }
+  body:is(.play, .memorize, .result) { min-height: 100svh }
+  body:is(.play, .memorize, .result) main { min-height: calc(100svh - 47px); padding: 4px 0 12px }
   .progress { position: absolute; top: 16px; font-size: 16px }
-  .board h2 { font-size: 21px }
+  .board {
+    width: min(94vw, 920px);
+    grid-template: repeat(4, auto) / auto minmax(0, 1fr);
+    align-items: center; gap: clamp(5px, 2svh, 11px) 3vw;
+  }
+  .card { grid-column: 1; grid-row: 1 / -1; height: min(54svh, 34vw) }
+  .scores, .board h2, .verbs, .choices { grid-column: 2 }
+  .scores { width: 100%; gap: 4px }
+  .scores span { max-width: calc(25% - 4px); font-size: 13px; gap: 4px; padding: 4px 6px }
+  .board h2 { margin: 0; font-size: clamp(18px, 5svh, 24px) }
+  .verbs button { min-height: 40px; padding: 5px 16px; font-size: 16px }
+  .choices { display: flex; gap: 6px }
+  .choices button { padding: 6px 1px; gap: 3px }
+  .choices .figure { height: clamp(38px, 14svh, 76px) }
+  .choices span { font-size: clamp(13px, 2vw, 17px) }
+  kbd { display: none }
 }
 @media (max-width: 760px) and (orientation: landscape) {
   .lineup { width: 58svh; top: 43% }
