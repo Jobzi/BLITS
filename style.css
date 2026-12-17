@@ -91,13 +91,67 @@ header div .glass { font-size: 19px }
 .prop.rocket { left: 60.5%; width: 22%; top: 20%; --halo: #ff915981; --offset: -3.5s }
 .prop.star { left: 82.5%; width: 15%; top: 16%; --halo: #ffbf458a; --offset: -1.6s }
 @keyframes drift { 0%,100% { transform: rotate(-3deg) } 50% { transform: translateY(-6%) rotate(3deg) } }
-.home .helmet { transform-origin: 119px 144px; animation: look 7s steps(36) infinite }
-.home .optics { transform-origin: 115px 109px; animation: scan 4.8s steps(2) infinite }
-.home .plume { transform-origin: 119px 180px; animation: fire .36s steps(4) infinite }
-.home .gauntlet { animation: lift 2.4s steps(28) infinite alternate }
+.fx { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.lineup, .choices) .fx { display: inline }
+  :is(.lineup, .choices) .fixed-spark { display: none }
+  .figure .satellite {
+    offset-path: path('M 8 120 C 8 161 232 161 232 120 C 232 86 8 86 8 120 Z');
+    offset-rotate: 0deg; offset-anchor: 0 0;
+    animation: revolve 4.4s linear -0.6s infinite;
+  }
+  .satellite.far { --front: 0; --back: 1 }
+  .satellite.near { filter: drop-shadow(0 0 4px #b4ffff) }
+  .figure .alien-eyes { transform-origin: 122px 109px; animation: wink 3.9s -1.7s infinite }
+  .figure .gaze { animation: glance 5s steps(5) infinite }
+  .figure .antennae { transform-origin: 120px 55px; animation: tilt 1.75s ease-in-out infinite alternate }
+  .figure .helmet { transform-origin: 119px 144px; animation: look 7s steps(36) infinite }
+  .figure .optics { transform-origin: 111px 110px; animation: scan 4.75s -2.3s infinite }
+  .figure .reactor { transform-origin: 119px 180px; animation: pulse 1.7s ease-in-out infinite alternate }
+  .figure .gauntlet { animation: lift 2.4s steps(28) infinite alternate }
+  .gauntlet + .gauntlet { animation-delay: -1.3s }
+  .figure :is(.plume, .contrail) { transform-origin: 119px 179px; animation: thrust .35s steps(6) infinite }
+  .figure .contrail { animation-duration: .54s; animation-direction: reverse }
+  .figure .embers path { animation: exhaust .65s ease-out infinite }
+  .embers path:nth-child(2) { animation-delay: -.36s }
+  .embers path:nth-child(3) { animation-delay: -.17s }
+  .embers path:nth-child(4) { animation-delay: -.49s }
+  .choices .embers, .choices .contrail { display: none }
+  .figure .corona { transform-origin: 120px 121px; animation: rays 14s linear infinite }
+  .figure .radiance { animation: pulse 1.4s ease-in-out infinite alternate }
+  .figure .twinkle { animation: glisten 2.6s ease-in-out infinite }
+  .twinkle.late { animation-delay: -1.4s }
+  .prop.star .figure { animation: drift 4s steps(48) infinite var(--offset), shine 2.8s ease-in-out infinite }
+}
+@keyframes revolve {
+  0% { offset-distance: 0%; opacity: var(--front, 1) }
+  49.99% { opacity: var(--front, 1) }
+  50% { opacity: var(--back, 0) }
+  100% { offset-distance: 100%; opacity: var(--back, 0) }
+}
+@keyframes wink {
+  0%, 64%, 70%, 77%, 83%, 100% { transform: scaleY(1) }
+  67%, 80% { transform: scaleY(.07) }
+}
+@keyframes glance { 0%, 45%, 100% { transform: translateX(-3px) } 51%, 90% { transform: translate(5px, 4px) } }
+@keyframes tilt { from { transform: rotate(-6deg) } to { transform: rotate(7deg) } }
 @keyframes look { 0%, 40%, 100% { transform: rotate(-5deg) } 52%, 82% { transform: rotate(8deg) } }
-@keyframes scan { 0%, 54%, 59%, 100% { transform: scaleY(1) } 56%, 57% { transform: scaleY(.1) } }
-@keyframes fire { 50% { transform: scale(.92,.71) } }
+@keyframes scan {
+  0%, 27%, 77%, 100% { transform: translateX(0) }
+  31%, 53%, 61%, 73% { transform: translateX(6px) }
+  56%, 58% { transform: translateX(6px) scaleY(.1) }
+}
+@keyframes thrust {
+  0%, 100% { transform: scale(.92,.83) }
+  30% { transform: scale(1.08,1.13) skewX(-4deg) }
+  60% { transform: scale(.95,.67) }
+  82% { transform: scale(1,1.04) skewX(4deg) }
+}
+@keyframes exhaust { from { opacity: 1 } to { transform: translateY(93px); opacity: 0 } }
+@keyframes rays { from { opacity: .5 } 50% { opacity: .94 } to { opacity: .5; transform: rotate(360deg) } }
+@keyframes pulse { from { transform: scale(.8); opacity: .76 } to { transform: scale(1.44); opacity: 1 } }
+@keyframes glisten { 0%, 74%, 100% { opacity: .12; scale: .3 } 87% { opacity: 1; scale: 1.25 } }
+@keyframes shine { 50% { filter: brightness(1.22) drop-shadow(0 0 13px #ffcc4b) } }
 @keyframes lift { to { transform: translateY(-9px) } }
 nav { position: absolute; width: 100%; left: 0; top: 74.5% }
 .actions { display: flex; justify-content: center; gap: clamp(16px, 1.5vw, 28px) }

@@ -19,12 +19,20 @@ const paints = ids.map(id => {
 }).join('')
 document.body.insertAdjacentHTML('afterbegin', crew.replace('</defs>', `${paints}</defs>`))
 
-export function figure(piece: Piece, color: Piece = piece) {
+// Inline the moving layers so each figure animates independently of the card artwork.
+const animated = new Map(ids.map(id => {
+  const model = document.getElementById(`figure-${id}`)!.cloneNode(true) as SVGElement
+  model.removeAttribute('id')
+  return [id, model.outerHTML]
+}))
+
+export function figure(piece: Piece, cardColor?: Piece) {
+  const color = cardColor ?? piece
   const [lit, mid, dark, deep] = palette[color]
   return `<svg class="figure" viewBox="0 0 240 240" role="img"
     aria-label="${pieces[piece].name}, color ${pieces[color].color}"
     style="--coat:url(#coat-${color});--lit:${lit};--mid:${mid};--dark:${dark};--deep:${deep}">
-    <use href="#figure-${piece}"/>
+    ${cardColor ? `<use href="#figure-${piece}"/>` : animated.get(piece)}
   </svg>`
 }
 

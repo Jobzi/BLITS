@@ -17,12 +17,26 @@
       <stop stop-color="#eaffff"/><stop offset=".44" stop-color="#75f9ff"/>
       <stop offset="1" stop-color="#10dff1" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="sunlight">
+      <stop stop-color="#fffde4"/><stop offset=".18" stop-color="#ffeb81" stop-opacity=".92"/>
+      <stop offset=".51" stop-color="#ffba2e" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff8f17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="exhaust" x2="0" y2="1">
+      <stop stop-color="#fffbac"/><stop offset=".36" stop-color="#ffab30"/>
+      <stop offset=".78" stop-color="#ff5727"/><stop offset="1" stop-color="#ff3424" stop-opacity="0"/>
+    </linearGradient>
     <path id="spark" d="M0-20L4-4L17 0 4 4 0 20 -4 4 -17 0 -4-4Z" fill="#fffbd7"/>
+    <g id="satellite">
+      <circle r="24" fill="url(#lamp)"/>
+      <use href="#spark" transform="scale(.86)"/>
+    </g>
     <path id="bolt" fill="url(#brass)" d="M0-6L6-3 6 3 0 6 -6 3 -6-3Z"/>
     <path id="orb" d="M49 120a71 71 0 1 0 142 0 71 71 0 1 0-142 0"/>
     <clipPath id="disc"><use href="#orb"/></clipPath>
     <g id="figure-planet" transform="rotate(-23 120 120)">
       <ellipse cx="120" cy="120" rx="115" ry="26" fill="none" stroke="var(--mid)" stroke-width="9"/>
+      <g class="fx satellite far"><use href="#satellite"/></g>
       <use href="#orb" fill="var(--coat)" stroke="var(--lit)" stroke-width="2"/>
       <g clip-path="url(#disc)">
         <path fill="var(--deep)" opacity=".62" d="M47 63Q95 91 188 72L192 82Q84 100 40 71M47 102Q95 125 205 100L190 121Q107 139 33 112M42 140Q119 161 202 135V215H44Z"/>
@@ -35,12 +49,17 @@
       <path d="M6 116C11 155 223 154 234 116C250 164 -8 169 6 116Z" fill="var(--lit)"/>
       <path d="M6 124C28 165 214 157 233 125" stroke="var(--mid)" stroke-width="6" fill="none"/>
       <path d="M6 118C8 158 234 160 234 116M4 122C-2 165 239 178 236 119" stroke="var(--lit)" stroke-width="1.6" fill="none"/>
-      <use href="#spark" transform="translate(42 140) scale(.66)"/>
+      <use class="fixed-spark" href="#spark" transform="translate(42 140) scale(.66)"/>
+      <g class="fx satellite near"><use href="#satellite"/></g>
       <circle cx="37" cy="58" r="8" fill="var(--coat)"/>
       <circle cx="195" cy="180" r="4" fill="var(--lit)"/>
     </g>
 
     <g id="figure-star" transform="rotate(13 120 120)">
+      <g class="fx corona">
+        <circle cx="120" cy="121" r="152" fill="url(#sunlight)"/>
+        <path fill="#ffda75" opacity=".72" d="M120-24L125 115 253 46 128 122 241 219 120 129 61 259 114 124 -27 112 113 114 32 9 118 110Z"/>
+      </g>
       <path fill="var(--deep)" stroke="#0a1626" stroke-width="5" d="M120 10L153 83 232 92 173 152 190 225 120 186 48 224 62 150 8 92 86 81Z"/>
       <path fill="var(--coat)" stroke="var(--lit)" stroke-width="2" d="M120 7L153 81 230 90 171 143 188 218 120 178 50 218 68 143 10 90 88 81Z"/>
       <path fill="var(--lit)" d="M120 7V123L88 81M10 90L120 123 68 143M120 123L171 143 188 218"/>
@@ -48,16 +67,32 @@
       <path fill="none" stroke="var(--lit)" stroke-width="2" d="M120 30L146 88 210 96 163 141 176 200 120 169 64 199 76 140 33 97 94 88Z"/>
       <path fill="var(--coat)" stroke="var(--deep)" stroke-width="3" d="M120 76L156 121 120 164 85 121Z"/>
       <path fill="var(--deep)" d="M120 88L146 121 120 153 94 121Z"/>
-      <use href="#spark" transform="translate(120 121) scale(.99 1.44)"/>
-      <use href="#spark" transform="translate(193 46) scale(.58)"/>
-      <use href="#spark" transform="translate(39 161) scale(.4)"/>
+      <g transform="translate(120 121)">
+        <g class="radiance">
+          <circle class="fx" r="66" fill="url(#sunlight)"/>
+          <use href="#spark" transform="scale(.99 1.44)"/>
+        </g>
+      </g>
+      <g transform="translate(193 46)"><use class="twinkle" href="#spark" transform="scale(.58)"/></g>
+      <g transform="translate(39 161)"><use class="twinkle late" href="#spark" transform="scale(.4)"/></g>
     </g>
 
     <g id="figure-rocket" transform="rotate(29 120 120)" stroke-linejoin="round">
+      <g class="fx contrail">
+        <ellipse cx="119" cy="203" rx="51" ry="73" fill="url(#sunlight)"/>
+        <path fill="url(#exhaust)" d="M96 176Q93 198 100 231L105 222 114 272 119 254 123 284 136 218 142 232 144 177Z"/>
+        <path fill="#ffde7d" d="M97 181L84 243 91 231 89 248 103 194M142 189L157 252 147 234 148 245 137 206Z"/>
+      </g>
       <g class="plume">
         <path d="M98 172L95 210 107 199 119 239 132 202 139 213 142 172Z" fill="#ff8240"/>
         <path d="M104 176L119 222 122 206 127 211 136 176Z" fill="#fff2aa"/>
         <path d="M91 185L82 219M147 191L153 227" stroke="#ffc96c" stroke-width="2"/>
+      </g>
+      <g class="fx embers" fill="#ffd689">
+        <path d="M91 187L95 203 90 214Z"/>
+        <path d="M144 180L149 211 144 205Z"/>
+        <path d="M110 192L113 217 109 224Z"/>
+        <path d="M126 196L130 220 127 236Z"/>
       </g>
       <path fill="url(#iron)" stroke="#101326" stroke-width="4" d="M99 142L90 174 98 183 140 183 149 173 138 142Z"/>
       <path d="M97 167H141L144 174H95Z" fill="url(#brass)"/>
@@ -75,8 +110,10 @@
     </g>
 
     <g id="figure-alien" transform="rotate(9 120 120)">
-      <path stroke="var(--dark)" stroke-width="6" fill="none" d="M96 58Q90 31 62 22M148 57Q162 30 185 27"/>
-      <circle cx="60" cy="22" r="11" fill="var(--coat)"/><circle cx="186" cy="26" r="9" fill="var(--coat)"/>
+      <g class="antennae">
+        <path stroke="var(--dark)" stroke-width="6" fill="none" d="M96 58Q90 31 62 22M148 57Q162 30 185 27"/>
+        <circle cx="60" cy="22" r="11" fill="var(--coat)"/><circle cx="186" cy="26" r="9" fill="var(--coat)"/>
+      </g>
       <path fill="var(--coat)" stroke="#0b1520" stroke-width="4" d="M77 156Q58 161 48 196L64 209 85 188 81 215 104 227 119 202 139 226 163 217 155 186 177 203 190 185 162 146Z"/>
       <path fill="url(#iron)" stroke="url(#brass)" stroke-width="4" d="M56 137L70 184 108 203 163 188 184 132Z"/>
       <path d="M83 168L107 179 177 153 139 191 107 182Z" fill="url(#brass)"/>
@@ -85,12 +122,16 @@
       <path fill="var(--coat)" stroke="#101826" stroke-width="4" d="M37 100C39 49 88 33 124 35 187 35 212 79 198 117Q178 166 118 174Q45 166 37 100Z"/>
       <path fill="var(--dark)" opacity=".67" d="M39 102Q63 147 106 146L83 135 160 145 177 122 194 110Q212 74 166 45Q217 78 191 130Q165 171 117 174Q49 165 39 102Z"/>
       <path fill="var(--lit)" d="M50 78Q74 31 145 43L102 53 116 48 71 70 77 63Z"/>
-      <g fill="url(#lens)" stroke="var(--deep)" stroke-width="3">
-        <path d="M64 82Q110 76 116 134Q68 133 64 82Z"/>
-        <path d="M184 78Q187 126 139 132Q143 87 184 78Z"/>
+      <g class="alien-eyes">
+        <g fill="url(#lens)" stroke="var(--deep)" stroke-width="3">
+          <path d="M64 82Q110 76 116 134Q68 133 64 82Z"/>
+          <path d="M184 78Q187 126 139 132Q143 87 184 78Z"/>
+        </g>
+        <g class="gaze">
+          <path d="M71 90L87 92 104 111 91 104 83 102M151 111L172 87 178 87 174 99" fill="var(--lit)"/>
+          <circle cx="86" cy="99" r="6" fill="white"/><circle cx="164" cy="99" r="5" fill="white"/>
+        </g>
       </g>
-      <path d="M71 90L87 92 104 111 91 104 83 102M151 111L172 87 178 87 174 99" fill="var(--lit)"/>
-      <circle cx="86" cy="99" r="6" fill="white"/><circle cx="164" cy="99" r="5" fill="white"/>
       <path d="M112 144Q133 150 148 135Q143 157 112 144" fill="var(--deep)"/>
       <path d="M96 71L117 90 106 70M139 84L149 61 154 67" fill="var(--dark)"/>
       <g fill="var(--lit)"><circle cx="119" cy="63" r="5"/><circle cx="131" cy="71" r="3"/><circle cx="135" cy="58" r="2"/></g>
@@ -104,7 +145,7 @@
       <path fill="var(--coat)" stroke="#142133" stroke-width="3" d="M70 144L114 157 169 141 151 192 120 205 87 192Z"/>
       <path fill="var(--dark)" d="M72 147L108 169 120 199 145 184 161 153 170 147 151 193 121 206 86 193Z"/>
       <circle cx="119" cy="180" r="14" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
-      <circle cx="119" cy="180" r="10" fill="url(#lamp)"/>
+      <circle class="reactor" cx="119" cy="180" r="10" fill="url(#lamp)"/>
       <g class="gauntlet">
         <path d="M49 139L70 151 68 182 41 203 24 201 16 179 26 151Z" fill="var(--coat)" stroke="#122133" stroke-width="4"/>
         <path fill="var(--dark)" d="M19 183L57 157 66 162 64 181 40 202 25 199Z"/>
@@ -142,8 +183,8 @@
             <rect x="77" y="96" width="14" height="29" rx="7"/>
             <rect x="131" y="95" width="14" height="29" rx="7"/>
           </g>
-          <path d="M102 125L111 129 120 124" stroke="#79ffff" stroke-width="3" fill="none"/>
         </g>
+        <path d="M102 125L111 129 120 124" stroke="#79ffff" stroke-width="3" fill="none"/>
         <use href="#bolt" x="184" y="123"/><use href="#bolt" x="77" y="151"/>
         <path fill="#091e31" d="M164 51L178 57 190 75 176 65M163 59L172 65 183 80Z"/>
       </g>
