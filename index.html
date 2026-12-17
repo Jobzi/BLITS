@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#081525">
+    <title>Cosmic Rush · Juego de reflejos</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%230d2031'/%3E%3Cpath fill='%23ffd686' d='M40 0L47 30 77 40 47 48 40 80 33 48 3 40 33 30Z'/%3E%3C/svg%3E">
+    <link rel="preload" href="/harbor.webp" as="image">
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div id="stars"></div>
+      <i class="comet"></i><i class="comet"></i>
+    </div>
+    <header>
+      <button id="help" class="glass"><i data-icon="BookOpen"></i> Cómo jugar</button>
+      <div>
+        <button id="audio" class="glass"></button>
+        <button id="screen" class="glass" aria-label="Pantalla completa"><i data-icon="Maximize"></i></button>
+      </div>
+    </header>
+    <main id="app"></main>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+    <template id="title">
+      <svg class="title" viewBox="0 0 800 300" role="img" aria-label="Cosmic Rush">
+        <defs>
+          <linearGradient id="ivory" x2=".08" y2="1">
+            <stop stop-color="#f8ffff"/><stop offset=".22" stop-color="#fff1c6"/>
+            <stop offset=".59" stop-color="#ffdb98"/><stop offset=".6" stop-color="#d3984e"/>
+            <stop offset=".86" stop-color="#ffe699"/><stop offset="1" stop-color="#fff3be"/>
+          </linearGradient>
+          <pattern id="paint" width="390" height="390" patternUnits="userSpaceOnUse">
+            <image href="/grain.webp" width="390" height="390"/>
+          </pattern>
+          <g id="lettering" text-anchor="middle" font-weight="900">
+            <text x="400" y="184" font-size="151" textLength="749" lengthAdjust="spacingAndGlyphs">COSMIC</text>
+            <text x="412" y="280" font-size="99" letter-spacing="23" textLength="382" lengthAdjust="spacingAndGlyphs">RUSH</text>
+          </g>
+          <g id="filigree" fill="url(#ivory)">
+            <path d="M41 244L147 241 160 244 148 247Z M156 244L168 240 180 244 168 248Z M181 244L198 241 198 247Z"/>
+            <path d="M88 250H145L166 253Z M253 55L334 52 352 55 334 57Z"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="#d3a462" opacity=".75">
+          <path d="M206 221A219 195 0 0 1 594 221M199 221A227 205 0 0 1 601 221"/>
+          <circle cx="400" cy="44" r="25"/>
+          <ellipse cx="400" cy="149" rx="433" ry="68" transform="rotate(-12 400 149)" stroke-dasharray="280 60 610 120 460 90"/>
+        </g>
+        <use href="#filigree"/><use href="#filigree" transform="translate(800 0) scale(-1 1)"/>
+        <path fill="url(#ivory)" d="M400-6L406 35 435 44 406 50 400 76 394 50 365 44 394 35Z"/>
+        <use href="#lettering" y="8" fill="#552925" stroke="#0d1323" stroke-width="10" stroke-linejoin="round"/>
+        <use href="#lettering" y="5" fill="#934f29" stroke="#c78946" stroke-width="2"/>
+        <use href="#lettering" fill="url(#ivory)" stroke="#fff2c7" stroke-width="1.5"/>
+        <use href="#lettering" fill="url(#paint)" style="mix-blend-mode:overlay" opacity=".78"/>
+        <path d="M-22 234Q-23 265 343 225Q-34 276-22 234" fill="#ffe7ad"/>
+        <use href="#spark" transform="translate(687 75) scale(1.5)"/>
+        <use href="#spark" transform="translate(103 186) scale(.88)"/>
+      </svg>
+    </template>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

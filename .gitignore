@@ -1,0 +1,11 @@
+node_modules/
+dist/
+preview/
+.DS_Store
+__pycache__/
+
+# Local assets from the earlier tabletop prototype
+/art/render.py
+/public/night.svg
+/public/table.svg
+/public/pieces/
