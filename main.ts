@@ -9,10 +9,10 @@ import {
   Minimize, Play, Plus, RotateCcw, Trophy, Users, Volume2, VolumeX, X, createElement, createIcons,
   type IconNode,
 } from 'lucide'
-import { io, type Socket } from 'socket.io-client'
+import { connect } from './client.ts'
 import {
-  pieces, ids, modes, type Action, type Card, type ClientEvents, type Length, type Mode,
-  type Piece, type Player, type Request, type ServerEvents, type State,
+  pieces, ids, modes, type Action, type Card, type Length, type Mode,
+  type Piece, type Player, type State,
 } from './shared.ts'
 
 const app = document.querySelector('main')!
@@ -21,7 +21,7 @@ const help = document.querySelector<HTMLButtonElement>('#help')!
 const sound = document.querySelector<HTMLButtonElement>('#audio')!
 const full = document.querySelector<HTMLButtonElement>('#screen')!
 const toast = document.querySelector<HTMLElement>('#toast')!
-const socket: Socket<ServerEvents, ClientEvents> = io()
+const client = connect({ state: renderState, problem: notify, disconnect: disconnected })
 let state: State | undefined
 let action: Action = 'grab'
 let picked: Piece | undefined
@@ -38,7 +38,8 @@ const tips: Record<Mode, string> = {
   memory: 'Mira la carta durante 1 segundo. Responde cuando se oculte.',
   mixed: 'Si aparece un planeta, elige «Decir» antes de responder.',
 }
-const invite = () => `${location.origin}/?sala=${state!.code}`
+const base = import.meta.env.BASE_URL
+const invite = () => `${location.origin}${base}?sala=${state!.code}`
 const title = document.querySelector<HTMLTemplateElement>('#title')!.innerHTML
 
 function notify(message: string) {
@@ -86,11 +87,13 @@ function home() {
   help.innerHTML = `${icon(BookOpen)} Cómo jugar`
   app.innerHTML = `${title}${lineup()}
     <nav>
+      ${client.rooms ? `
       <div class="actions">
         <button class="big gold" data-do="create">${icon(Plus)} Crear sala</button>
         <button class="big steel" data-do="join">${icon(LogIn)} Unirse a sala</button>
       </div>
-      <button class="practice" data-do="solo">${icon(Play)} Practicar en solitario</button>
+      <button class="practice" data-do="solo">${icon(Play)} Practicar en solitario</button>` : `
+      <div class="actions"><button class="big gold" data-do="solo">${icon(Play)} Jugar en solitario</button></div>`}
     </nav>`
 }
 
@@ -130,8 +133,8 @@ function setup(type: 'join' | 'create' | 'solo', code = '') {
     const name = solo ? 'Tú' : String(values.get('name')).trim()
     if (!name) return notify('Escribe un nombre para jugar.')
     if (!solo) localStorage.setItem('name', name)
-    if (type === 'join') send({ type, name, code: String(values.get('code')).toUpperCase() })
-    else send({ type: 'create', name, solo, mode: values.get('mode') as Mode, length: Number(values.get('length')) as Length })
+    if (type === 'join') client.send({ type, name, code: String(values.get('code')).toUpperCase() })
+    else client.send({ type: 'create', name, solo, mode: values.get('mode') as Mode, length: Number(values.get('length')) as Length })
   }
 }
 
@@ -156,7 +159,7 @@ function lives(player: Player) {
 function room(s: State) {
   const { round } = s
   const finished = round.phase === 'finished'
-  const host = s.host === socket.id
+  const host = s.host === client.id
   const ready = s.solo || s.players.length >= 2
   const players = finished ? [...round.standings].sort((a, b) =>
     (b.lives ?? 0) - (a.lives ?? 0) || b.score - a.score
@@ -168,7 +171,7 @@ function room(s: State) {
   if (first.lives === 0) heading = s.solo ? 'Sin vidas' : 'Sin supervivientes'
   const rows = players.map((p, i) => `<li>
     <span class="avatar">${finished ? i + 1 : icon(p.id === s.host ? Crown : Users)}</span>
-    <span>${safe(p.name)}${!s.solo && p.id === socket.id ? ' (tú)' : ''}</span>
+    <span>${safe(p.name)}${!s.solo && p.id === client.id ? ' (tú)' : ''}</span>
     ${finished ? `${lives(p)}<strong>${p.score} pts</strong>` : ''}</li>`).join('')
   app.innerHTML = `<section class="panel room">
     ${finished ? icon(Trophy) : ''}
@@ -192,7 +195,7 @@ function cardArt(card: Card | null) {
 
 function scoreboard(players: Player[]) {
   return players.map(p =>
-    `<span class="${p.id === socket.id ? 'self' : ''} ${p.lives === 0 ? 'out' : ''}">
+    `<span class="${p.id === client.id ? 'self' : ''} ${p.lives === 0 ? 'out' : ''}">
       <em>${safe(p.name)}</em> ${lives(p)}<b>${p.score}</b></span>`
   ).join('')
 }
@@ -207,13 +210,13 @@ function play(s: State) {
   if (r.phase !== 'play' && r.phase !== 'result' && r.phase !== 'memorize') return
   const result = r.phase === 'result'
   const players = result && r.standings ? r.standings : s.players
-  const out = s.players.find(p => p.id === socket.id)?.lives === 0
-  const locked = out || picked || r.phase !== 'play' || r.tried.includes(socket.id!)
+  const out = s.players.find(p => p.id === client.id)?.lives === 0
+  const locked = out || picked || r.phase !== 'play' || r.tried.includes(client.id!)
   let prompt = r.phase === 'memorize' ? '¡Memoriza la carta!' : r.card ? '¿Qué figura es?' : '¿Qué figura recuerdas?'
   if (out) prompt = 'Sin vidas · Estás observando'
   if (result) {
     const name = players.find(p => p.id === r.winner)?.name
-    const who = r.winner === socket.id ? '¡Acertaste!' : r.winner ? safe(name ?? 'Acierto') : picked ? 'Fallaste' : 'Sin aciertos'
+    const who = r.winner === client.id ? '¡Acertaste!' : r.winner ? safe(name ?? 'Acierto') : picked ? 'Fallaste' : 'Sin aciertos'
     prompt = `${who}${r.winner ? ` +${r.points}` : ''} · ${r.action === 'say' ? 'Decir' : 'Coger'} ${pieces[r.answer].name.toLowerCase()}`
   }
   app.innerHTML = `<section class="board">
@@ -246,23 +249,18 @@ function tick() {
   if (el.textContent !== label) el.textContent = label
 }
 
-function send(request: Request) {
-  if (!socket.connected) return notify('Sin conexión al servidor. Inténtalo de nuevo.')
-  socket.emit('request', request)
-}
-
 function pick(piece: Piece) {
   if (!state || state.round.phase !== 'play' || picked || modal.open) return
-  if (state.players.find(p => p.id === socket.id)?.lives === 0) return
+  if (state.players.find(p => p.id === client.id)?.lives === 0) return
   picked = piece
-  send({ type: 'pick', turn: state.turn, piece, action })
   document.querySelectorAll<HTMLButtonElement>('[data-piece]').forEach(button => {
     button.disabled = true
     if (button.dataset.piece === piece) button.classList.add('chosen')
   })
+  client.send({ type: 'pick', turn: state.turn, piece, action })
 }
 
-socket.on('state', (next, time) => {
+function renderState(next: State, time: number) {
   const phase = next.round.phase
   const changed = state?.round.phase !== phase || state.turn !== next.turn
   clockOffset = time - Date.now()
@@ -272,7 +270,7 @@ socket.on('state', (next, time) => {
   }
   if (!state) {
     modal.close()
-    if (!next.solo) history.replaceState(null, '', `/?sala=${next.code}`)
+    if (!next.solo) history.replaceState(null, '', `${base}?sala=${next.code}`)
     help.innerHTML = `${icon(LogOut)} Salir`
   }
   state = next
@@ -280,8 +278,8 @@ socket.on('state', (next, time) => {
   if (!changed && next.round.phase === 'play') {
     // Keep the card and click targets still when a rival misses.
     app.querySelector('.scores')!.innerHTML = scoreboard(next.players)
-    if (next.round.tried.includes(socket.id!)) {
-      const me = next.players.find(p => p.id === socket.id)!
+    if (next.round.tried.includes(client.id!)) {
+      const me = next.players.find(p => p.id === client.id)!
       app.querySelector('h2')!.textContent = me.lives === 0 ? 'Sin vidas · Estás observando' :
         next.mode === 'survival' ? 'Perdiste una vida. Espera a los demás…' : 'Fallaste. Espera a los demás…'
     }
@@ -294,19 +292,19 @@ socket.on('state', (next, time) => {
   if (phase === 'memorize') chime(880, 1108)
   if (phase === 'play') chime(554, 830)
   if (next.round.phase === 'result') {
-    if (next.round.winner === socket.id) chime(659, 830, 988)
+    if (next.round.winner === client.id) chime(659, 830, 988)
     else if (picked) chime(290, 207)
   }
   if (phase === 'finished') chime(523, 659, 784, 1046)
-})
-socket.on('problem', notify)
-socket.on('disconnect', () => {
+}
+
+function disconnected() {
   if (!state) return
   modal.close()
-  history.replaceState(null, '', '/')
+  history.replaceState(null, '', base)
   home()
   notify('Conexión perdida. Vuelve a entrar cuando la sala esté disponible.')
-})
+}
 
 async function copy(text: string) {
   try {
@@ -336,7 +334,7 @@ document.onfullscreenchange = () => {
 }
 help.onclick = () => {
   if (!state) return rules()
-  showModal('¿Salir de la sala?', `<p>Perderás tu puntuación en esta partida.</p>
+  showModal(state.solo ? '¿Salir de la práctica?' : '¿Salir de la sala?', `<p>Perderás tu puntuación en esta partida.</p>
     <button class="big gold" data-do="leave">Salir al inicio</button>
     <button class="practice" data-do="close">Cancelar</button>`)
 }
@@ -355,11 +353,11 @@ document.addEventListener('click', event => {
     case 'solo': case 'create': case 'join': setup(cmd); break
     case 'code': void copy(state!.code); break
     case 'link': void copy(invite()); break
-    case 'start': send({ type: 'start' }); break
+    case 'start': client.send({ type: 'start' }); break
     case 'leave':
-      send({ type: 'leave' })
+      client.send({ type: 'leave' })
       modal.close()
-      history.replaceState(null, '', '/')
+      history.replaceState(null, '', base)
       home()
       break
     case 'grab': case 'say':
@@ -375,5 +373,5 @@ document.addEventListener('keydown', e => {
 scenery()
 home()
 const code = new URLSearchParams(location.search).get('sala')
-if (code) setup('join', code.slice(0, 5))
+if (code && client.rooms) setup('join', code.slice(0, 5))
 window.setInterval(tick, 120)

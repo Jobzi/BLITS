@@ -30,4 +30,8 @@ Las salas viven en la memoria de un único proceso. Si cierras la pestaña o pie
 - `npm run build && npm run test:browser` usa Chrome instalado en la máquina. Prueba dos sesiones independientes, una partida individual y la revancha. Guarda capturas en `preview/`.
 - `art/crew.svg` contiene las cinco figuras por capas. `figures.ts` aplica las paletas de color y `style.css` anima las piezas. `art/sky.py` genera el paisaje y las texturas de `public/cosmos/`. El juego no necesita Python para ejecutarse.
 
-Para jugar por internet se necesita un servidor Node.js persistente con HTTPS y soporte de WebSocket. Sirve `npm start` con la variable `PORT` del proveedor. Publicar solo `dist/` deja el juego sin salas.
+## GitHub Pages
+
+[Jugar en el navegador](https://jobzi.github.io/BLITS/). La versión estática ejecuta los cuatro modos en solitario sin conectarse a un servidor de salas. Cada actualización de `main` ejecuta las pruebas y publica `dist-pages/` mediante GitHub Actions. Para probar el sitio estático con Chrome antes de publicar, ejecuta `npm run build:pages && node tests/pages.mjs`.
+
+Las salas en línea necesitan un servidor Node.js persistente con HTTPS y soporte de WebSocket. Instala el proyecto en el servidor con `npm ci`, compila con `npm run build` y ejecuta `npm start` con el `PORT` del proveedor. Configura la variable de repositorio `VITE_GAME_SERVER_URL` con el origen HTTPS público del servidor (sin credenciales) y vuelve a ejecutar el flujo de Pages. Las invitaciones apuntarán al sitio de Pages y las salas usarán ese servidor.

@@ -1,4 +1,3 @@
-import { randomInt } from 'node:crypto'
 import { type Card, type Piece } from './shared.ts'
 
 const colors = { B: 'planet', G: 'alien', W: 'robot', R: 'rocket', Y: 'star' } as const
@@ -28,8 +27,13 @@ export const deck: readonly Card[] = groups.flatMap(([first, second, ...pairs]) 
 
 export function shuffledDeck() {
   const cards = [...deck]
+  const byte = new Uint8Array(1)
   for (let i = cards.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1)
+    // Accept only complete groups so each of the remaining cards is equally likely.
+    const limit = 256 - (256 % (i + 1))
+    do crypto.getRandomValues(byte)
+    while (byte[0] >= limit)
+    const j = byte[0] % (i + 1)
     ;[cards[i], cards[j]] = [cards[j], cards[i]]
   }
   return cards

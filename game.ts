@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto'
 import { shuffledDeck } from './deck.ts'
 import { ids, type Card, type Mode, type Request, type Round, type State } from './shared.ts'
 
@@ -94,7 +93,7 @@ export class Game {
         this.#forfeits = 0
         const card = this.#cards[state.number++]
         if (state.mode === 'memory') {
-          state.turn = randomUUID()
+          state.turn = crypto.randomUUID()
           state.round = { phase: 'memorize', card }
           state.deadline = Date.now() + 1000
         } else {
@@ -104,7 +103,7 @@ export class Game {
   }
 
   #play(card: Card | null) {
-    this.state.turn = randomUUID()
+    this.state.turn = crypto.randomUUID()
     this.state.round = { phase: 'play', card, tried: [] }
     this.state.deadline = Date.now() + 12000
   }
